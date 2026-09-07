@@ -1,0 +1,78 @@
+@model BBYS.Web.Models.ViewModels.Yonetim.KullaniciEkleVM
+@{
+    ViewData["Title"] = "Yeni Kullanıcı";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Yeni Kullanıcı Ekle</h1>
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">← Kullanıcı listesine dön</a>
+</div>
+
+<div class="card" style="max-width: 640px;">
+    <div class="card-body">
+        <form asp-action="KullaniciEkle" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <label asp-for="Ad" class="form-label"></label>
+                    <input asp-for="Ad" class="form-control" maxlength="100" autofocus />
+                    <span asp-validation-for="Ad" class="text-danger small"></span>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label asp-for="Soyad" class="form-label"></label>
+                    <input asp-for="Soyad" class="form-control" maxlength="100" />
+                    <span asp-validation-for="Soyad" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" maxlength="256" placeholder="ad.soyad@bbys.local" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label asp-for="SicilNo" class="form-label"></label>
+                    <input asp-for="SicilNo" class="form-control" maxlength="20" />
+                </div>
+                <div class="col-12 col-md-6">
+                    <label asp-for="Telefon" class="form-label"></label>
+                    <input asp-for="Telefon" class="form-control" maxlength="20" placeholder="Örn: 0532 123 45 67" />
+                    <span asp-validation-for="Telefon" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label asp-for="DepartmanId" class="form-label"></label>
+                    <select asp-for="DepartmanId" asp-items="Model.DepartmanSecenekleri" class="form-select">
+                        <option value="">-- Departman seçin --</option>
+                    </select>
+                    <span asp-validation-for="DepartmanId" class="text-danger small"></span>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label asp-for="Rol" class="form-label"></label>
+                    <select asp-for="Rol" asp-items="Model.RolSecenekleri" class="form-select">
+                        <option value="">-- Rol seçin --</option>
+                    </select>
+                    <span asp-validation-for="Rol" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Sifre" class="form-label"></label>
+                    <input asp-for="Sifre" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Sifre" class="text-danger small"></span>
+                    <div class="form-text">
+                        En az 8 karakter; büyük/küçük harf, rakam ve özel karakter içermelidir.
+                        Bu şifreyi kullanıcıya ilettikten sonra ilk girişte değiştirmesini isteyin
+                        (kendi şifresini değiştirme ekranı henüz eklenmedi — bilinen sınırlama).
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-4">Hesabı Oluştur</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

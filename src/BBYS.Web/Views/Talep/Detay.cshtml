@@ -1,0 +1,109 @@
+@model BBYS.Web.Models.ViewModels.Talep.TalepDetayVM
+@using BBYS.Web.Models.Enums
+@{
+    ViewData["Title"] = $"Talep {Model.TalepNo}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Talep Detayı — @Model.TalepNo</h1>
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">← Taleplerime dön</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h2 class="h5">@Model.Baslik</h2>
+        <p class="mb-3">@Model.Aciklama</p>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge @Model.Durum.RozetSinifi()">@Model.Durum.Etiket()</span>
+            <span class="badge @Model.Oncelik.RozetSinifi()">Öncelik: @Model.Oncelik.Etiket()</span>
+            <span class="badge bg-light text-dark border">@Model.TalepTuru.Etiket()</span>
+        </div>
+
+        <dl class="row mb-0 small">
+            <dt class="col-12 col-sm-3">Kategori</dt>
+            <dd class="col-12 col-sm-9">@Model.KategoriAdi</dd>
+
+            <dt class="col-12 col-sm-3">Konum</dt>
+            <dd class="col-12 col-sm-9">@Model.Konum</dd>
+
+            <dt class="col-12 col-sm-3">Departman</dt>
+            <dd class="col-12 col-sm-9">@Model.DepartmanAdi</dd>
+
+            <dt class="col-12 col-sm-3">İlgilenen Bilgi İşlem Personeli</dt>
+            <dd class="col-12 col-sm-9">@(Model.AtananAdSoyad ?? "Henüz atanmadı")</dd>
+
+            <dt class="col-12 col-sm-3">Oluşturulma Tarihi</dt>
+            <dd class="col-12 col-sm-9">@Model.OlusturulmaTarihi.ToString("dd.MM.yyyy HH:mm")</dd>
+
+            <dt class="col-12 col-sm-3">Son Güncelleme</dt>
+            <dd class="col-12 col-sm-9">@Model.GuncellenmeTarihi.ToString("dd.MM.yyyy HH:mm")</dd>
+
+            @if (Model.TamamlanmaTarihi is not null)
+            {
+                <dt class="col-12 col-sm-3">Tamamlanma Tarihi</dt>
+                <dd class="col-12 col-sm-9">@Model.TamamlanmaTarihi.Value.ToString("dd.MM.yyyy HH:mm")</dd>
+            }
+        </dl>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.CozumAciklamasi))
+{
+    <div class="card border-success mb-3">
+        <div class="card-body">
+            <h2 class="h6 text-success">Çözüm Açıklaması</h2>
+            <p class="mb-0">@Model.CozumAciklamasi</p>
+        </div>
+    </div>
+}
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h2 class="h6">Geçmiş</h2>
+        @if (!Model.Hareketler.Any())
+        {
+            <p class="text-muted small mb-0">Henüz bir hareket yok.</p>
+        }
+        else
+        {
+            <ul class="list-group list-group-flush">
+                @foreach (var h in Model.Hareketler)
+                {
+                    <li class="list-group-item px-0">
+                        <div class="d-flex justify-content-between">
+                            <strong>@h.HareketTuru.Etiket()</strong>
+                            <span class="text-muted small">@h.Tarih.ToString("dd.MM.yyyy HH:mm") — @h.KullaniciAdSoyad</span>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(h.Aciklama))
+                        {
+                            <p class="mb-0 small">@h.Aciklama</p>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>
+
+@if (Model.Durum != BBYS.Web.Models.Enums.TalepDurumu.Kapatildi)
+{
+    <div class="card">
+        <div class="card-body">
+            <h2 class="h6">Not Ekle</h2>
+
+            @if (TempData["NotHata"] is string notHata)
+            {
+                <div class="alert alert-danger py-2">@notHata</div>
+            }
+
+            <form asp-action="NotEkle" method="post">
+                <input type="hidden" name="TalepId" value="@Model.Id" />
+                <div class="mb-2">
+                    <textarea name="Not" class="form-control" rows="2" maxlength="1000" placeholder="Ek bilgi veya açıklama yazın..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-outline-primary btn-sm">Notu Gönder</button>
+            </form>
+        </div>
+    </div>
+}

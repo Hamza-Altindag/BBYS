@@ -1,0 +1,89 @@
+@model BBYS.Web.Models.ViewModels.Panel.PanelOzetVM
+@{
+    ViewData["Title"] = "Panel";
+}
+
+<h1 class="h4 mb-3">Bilgi İşlem Paneli</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-lg-3">
+        <a asp-controller="Destek" asp-action="Index" class="text-decoration-none">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="display-6">@Model.Toplam</div>
+                    <div class="text-muted small">Toplam Kayıt</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <a asp-controller="Destek" asp-action="Index" asp-route-durum="1" class="text-decoration-none">
+            <div class="card h-100 text-center border-secondary">
+                <div class="card-body">
+                    <div class="display-6">@Model.Yeni</div>
+                    <div class="text-muted small">Yeni</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <a asp-controller="Destek" asp-action="Index" asp-route-durum="2" class="text-decoration-none">
+            <div class="card h-100 text-center border-info">
+                <div class="card-body">
+                    <div class="display-6">@Model.KontrolEdiliyor</div>
+                    <div class="text-muted small">Kontrol Ediliyor</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <a asp-controller="Destek" asp-action="Index" asp-route-durum="3" class="text-decoration-none">
+            <div class="card h-100 text-center border-primary">
+                <div class="card-body">
+                    <div class="display-6">@Model.UzerindeCalisiliyor</div>
+                    <div class="text-muted small">Üzerinde Çalışılıyor</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <a asp-controller="Destek" asp-action="Index" asp-route-durum="4" class="text-decoration-none">
+            <div class="card h-100 text-center border-warning">
+                <div class="card-body">
+                    <div class="display-6">@Model.Beklemede</div>
+                    <div class="text-muted small">Beklemede</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <a asp-controller="Destek" asp-action="Index" asp-route-durum="5" class="text-decoration-none">
+            <div class="card h-100 text-center border-success">
+                <div class="card-body">
+                    <div class="display-6">@Model.Cozuldu</div>
+                    <div class="text-muted small">Çözüldü</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <a asp-controller="Destek" asp-action="Index" asp-route-durum="6" class="text-decoration-none">
+            <div class="card h-100 text-center border-dark">
+                <div class="card-body">
+                    <div class="display-6">@Model.Kapatildi</div>
+                    <div class="text-muted small">Kapatıldı</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card h-100 text-center border-danger">
+            <div class="card-body">
+                <div class="display-6 text-danger">@Model.AcikYuksekKritikSayisi</div>
+                <div class="text-muted small">Açık, Öncelik Yüksek/Kritik</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a asp-controller="Destek" asp-action="Index" class="btn btn-primary btn-sm">Tüm Talepleri Görüntüle</a>

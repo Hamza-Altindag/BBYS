@@ -1,0 +1,20 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-6 text-danger">Bir hata oluştu</h1>
+    <p class="lead text-muted">
+        İşleminiz sırasında beklenmeyen bir hata meydana geldi. Lütfen tekrar deneyin.
+    </p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="small text-muted">
+            İstek numarası: <code>@Model.RequestId</code>
+        </p>
+    }
+
+    <a class="btn btn-primary mt-3" asp-controller="Home" asp-action="Index">Anasayfaya dön</a>
+</div>

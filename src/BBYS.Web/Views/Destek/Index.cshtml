@@ -1,0 +1,107 @@
+@model BBYS.Web.Models.ViewModels.Destek.DestekFiltreVM
+@using BBYS.Web.Models.Enums
+@{
+    ViewData["Title"] = "Destek Paneli";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Destek Paneli — Tüm Talepler</h1>
+    <a asp-controller="Panel" asp-action="Index" class="btn btn-sm btn-outline-secondary">← Panele dön</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form asp-action="Index" method="get">
+            <div class="row g-2 align-items-end">
+                <div class="col-12 col-md-4">
+                    <label asp-for="Arama" class="form-label small"></label>
+                    <input asp-for="Arama" class="form-control form-control-sm" placeholder="Başlık veya talep no..." />
+                </div>
+                <div class="col-6 col-md-2">
+                    <label asp-for="Durum" class="form-label small"></label>
+                    <select asp-for="Durum" asp-items="Model.DurumSecenekleri" class="form-select form-select-sm">
+                        <option value="">Tümü</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <label asp-for="KategoriId" class="form-label small"></label>
+                    <select asp-for="KategoriId" asp-items="Model.KategoriSecenekleri" class="form-select form-select-sm">
+                        <option value="">Tümü</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <label asp-for="Oncelik" class="form-label small"></label>
+                    <select asp-for="Oncelik" asp-items="Model.OncelikSecenekleri" class="form-select form-select-sm">
+                        <option value="">Tümü</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <label asp-for="BaslangicTarihi" class="form-label small"></label>
+                    <input asp-for="BaslangicTarihi" class="form-control form-control-sm" />
+                </div>
+                <div class="col-6 col-md-2">
+                    <label asp-for="BitisTarihi" class="form-label small"></label>
+                    <input asp-for="BitisTarihi" class="form-control form-control-sm" />
+                </div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary btn-sm">Filtrele</button>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Temizle</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<p class="text-muted small">@Model.Sonuclar.Count kayıt bulundu.</p>
+
+@if (!Model.Sonuclar.Any())
+{
+    <div class="alert alert-light border">Kriterlere uyan kayıt bulunamadı.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white tablo-kart">
+            <thead>
+                <tr>
+                    <th>Talep No</th>
+                    <th>Başlık</th>
+                    <th>Kategori</th>
+                    <th>Öncelik</th>
+                    <th>Durum</th>
+                    <th>Oluşturan</th>
+                    <th>Atanan</th>
+                    <th>Oluşturulma</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.Sonuclar)
+                {
+                    <tr>
+                        <td data-label="Talep No">@t.TalepNo</td>
+                        <td data-label="Başlık">@t.Baslik</td>
+                        <td data-label="Kategori">@t.KategoriAdi</td>
+                        <td data-label="Öncelik"><span class="badge @t.Oncelik.RozetSinifi()">@t.Oncelik.Etiket()</span></td>
+                        <td data-label="Durum"><span class="badge @t.Durum.RozetSinifi()">@t.Durum.Etiket()</span></td>
+                        <td data-label="Oluşturan">@t.OlusturanAdSoyad</td>
+                        <td data-label="Atanan">
+                            @if (t.AtananAdSoyad is null)
+                            {
+                                <span class="text-muted small">Atanmadı</span>
+                            }
+                            else
+                            {
+                                @t.AtananAdSoyad
+                            }
+                        </td>
+                        <td data-label="Oluşturulma">@t.OlusturulmaTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td data-label="" class="text-end">
+                            <a asp-action="Detay" asp-route-id="@t.Id" class="btn btn-sm btn-outline-primary">İncele</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

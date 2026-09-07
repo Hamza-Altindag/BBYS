@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<div class="p-4 p-md-5 mb-4 rounded-3 bbys-hero">
+    <h1 class="display-6 fw-bold">Arıza ve Talep Yönetim Sistemi</h1>
+    <p class="col-md-9 fs-5">
+        Belediye personeli karşılaştığı teknik arıza ve ihtiyaçları bu sistem üzerinden
+        Bilgi İşlem birimine iletir; Bilgi İşlem personeli kayıtları takip eder ve sonuçlandırır.
+    </p>
+</div>
+
+<div class="row g-4">
+    <div class="col-12 col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Talep Oluştur</h5>
+                <p class="card-text text-muted">
+                    Bilgisayar, yazıcı, ağ, telefon, kamera ve benzeri konularda arıza veya
+                    ihtiyaç kaydı açın.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Takip Et</h5>
+                <p class="card-text text-muted">
+                    Kayıtlarınızın durumunu (Kontrol Ediliyor, Üzerinde Çalışılıyor, Çözüldü)
+                    anlık olarak görün.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Yönet</h5>
+                <p class="card-text text-muted">
+                    Bilgi İşlem personeli tüm kayıtları filtreler, üzerine alır, not ekler ve
+                    çözüme kavuşturur.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (User.Identity?.IsAuthenticated != true)
+{
+    <p class="text-center mt-4">
+        <a class="btn btn-primary" asp-controller="Hesap" asp-action="Giris">Giriş Yap</a>
+    </p>
+}

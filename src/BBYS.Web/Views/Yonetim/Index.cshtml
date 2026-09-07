@@ -1,0 +1,68 @@
+@model IEnumerable<BBYS.Web.Models.ViewModels.Yonetim.KullaniciListeSatirVM>
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Yönetim Paneli — Kullanıcılar</h1>
+    <a asp-action="KullaniciEkle" class="btn btn-primary btn-sm">+ Yeni Kullanıcı</a>
+</div>
+
+@if (TempData["Basarili"] is string basariliMesaj)
+{
+    <div class="alert alert-success">@basariliMesaj</div>
+}
+@if (TempData["Hata"] is string hataMesaj)
+{
+    <div class="alert alert-danger">@hataMesaj</div>
+}
+
+<p class="text-muted small">Toplam @Model.Count() hesap.</p>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white tablo-kart">
+        <thead>
+            <tr>
+                <th>Ad Soyad</th>
+                <th>E-posta</th>
+                <th>Sicil No</th>
+                <th>Departman</th>
+                <th>Rol</th>
+                <th>Durum</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var k in Model)
+            {
+                <tr>
+                    <td data-label="Ad Soyad">@k.AdSoyad</td>
+                    <td data-label="E-posta">@k.Email</td>
+                    <td data-label="Sicil No">@(k.SicilNo ?? "-")</td>
+                    <td data-label="Departman">@(k.DepartmanAdi ?? "-")</td>
+                    <td data-label="Rol"><span class="badge bg-secondary">@k.Rol</span></td>
+                    <td data-label="Durum">
+                        @if (k.AktifMi)
+                        {
+                            <span class="badge bg-success">Aktif</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-dark">Pasif</span>
+                        }
+                    </td>
+                    <td data-label="" class="text-end">
+                        <div class="d-flex gap-1 justify-content-end flex-wrap">
+                            <a asp-action="KullaniciDuzenle" asp-route-id="@k.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                            <form asp-action="DurumDegistir" asp-route-id="@k.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                    @(k.AktifMi ? "Pasife Al" : "Aktifleştir")
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
