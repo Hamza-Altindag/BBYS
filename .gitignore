@@ -6,6 +6,9 @@ obj/
 .vs/
 
 ## Build results
+out/
+*.dll
+*.pdb
 [Dd]ebug/
 [Rr]elease/
 x64/
@@ -26,6 +29,11 @@ coverage*.xml
 *.env
 secrets.json
 appsettings.*.local.json
+
+## Yerel veritabanı dosyaları
+*.db
+*.mdf
+*.ldf
 
 ## Misc
 *.log
