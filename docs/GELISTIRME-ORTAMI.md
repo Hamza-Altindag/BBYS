@@ -53,12 +53,23 @@ hem de Microsoft'un resmi önerisiyle örtüşüyor (VS Code + WSL geliştirme m
 Sunucu   : localhost (WSL içinden)
 Veritabanı: BbysDb
 Kullanıcı: sa
-Parola   : ***REMOVED***
+Parola   : (repoda tutulmaz — kendi SQL Server kurulumundaki sa parolası)
 ```
 
-Bu bilgiler `src/BBYS.Web/appsettings.Development.json` içindeki `ConnectionStrings:BbysDb`
-alanında da bulunur. **Sadece yerel geliştirme içindir**, üretimde kullanılmaz
-(`appsettings.json` üretim için boş bağlantı cümlesi bırakır — bkz. `docs/MIMARI.md`).
+Bağlantı cümlesi **repoya yazılmaz**. Geliştirmede .NET **user-secrets** içinde tutulur
+(`BBYS.Web.csproj` içinde `UserSecretsId` tanımlı; değer `~/.microsoft/usersecrets/`
+altında, repo dışında saklanır ve sadece Development ortamında okunur). İlk kurulumda bir kez:
+
+```bash
+wsl -d Ubuntu -- bash -lc 'cd ~/BBYS && dotnet user-secrets set "ConnectionStrings:BbysDb" "Server=localhost;Database=BbysDb;User Id=sa;Password=<SA_PAROLASI>;MultipleActiveResultSets=true;TrustServerCertificate=True" --project src/BBYS.Web'
+
+# Kontrol:
+wsl -d Ubuntu -- bash -lc 'cd ~/BBYS && dotnet user-secrets list --project src/BBYS.Web'
+```
+
+Bağlantı cümlesi tanımlı değilse uygulama açılışta bunu söyleyen bir hatayla durur.
+Üretimde `ConnectionStrings__BbysDb` ortam değişkeni kullanılır
+(`appsettings.json` boş bağlantı cümlesi bırakır — bkz. `docs/MIMARI.md`).
 
 ## Test kullanıcıları (AŞAMA 4'te seed edildi)
 
@@ -97,7 +108,7 @@ wsl -d Ubuntu -- bash -lc 'cd ~/BBYS && dotnet test tests/BBYS.Tests/BBYS.Tests.
 > **Dikkat:** `dotnet run --environment Development` bayrağı bu ortamda güvenilir
 > çalışmıyor (argüman `dotnet run`'a değil uygulamaya iletilmiyor gibi görünüyor).
 > Ortamı **`ASPNETCORE_ENVIRONMENT=Development` ortam değişkeni** ile ayarla —
-> aksi halde `appsettings.Development.json` (bağlantı cümlesi dahil) okunmaz ve
+> aksi halde `appsettings.Development.json` ve user-secrets (bağlantı cümlesi dahil) okunmaz ve
 > uygulama veritabanına bağlanmaya çalıştığında çöker.
 
 Uygulama çalışırken Windows tarayıcısından **`http://localhost:5109`** adresine

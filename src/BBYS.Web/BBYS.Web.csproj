@@ -8,6 +8,8 @@
          gerekmiyor. Windows dosyaları WSL (Linux) üzerinden derlenirken apphost oluşturma
          adımı dosya izinleri yüzünden başarısız olduğundan kapatıldı. -->
     <UseAppHost>false</UseAppHost>
+    <!-- Geliştirme bağlantı cümlesi repoda değil, user-secrets içinde tutulur (bkz. docs/GELISTIRME-ORTAMI.md). -->
+    <UserSecretsId>e9dc1703-7d60-413d-90a2-78e1c05e48f9</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

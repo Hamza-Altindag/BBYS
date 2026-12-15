@@ -16,8 +16,18 @@ builder.Services.AddControllersWithViews(options =>
 });
 
 // Veritabanı bağlantısı (SQL Server + EF Core).
+// Bağlantı cümlesi repoda tutulmaz: geliştirmede user-secrets, üretimde
+// ConnectionStrings__BbysDb ortam değişkeni ile verilir.
+var baglantiCumlesi = builder.Configuration.GetConnectionString("BbysDb");
+if (string.IsNullOrWhiteSpace(baglantiCumlesi))
+{
+    throw new InvalidOperationException(
+        "ConnectionStrings:BbysDb tanımlı değil. Geliştirmede 'dotnet user-secrets set \"ConnectionStrings:BbysDb\" \"...\" --project src/BBYS.Web' ile, " +
+        "üretimde ConnectionStrings__BbysDb ortam değişkeni ile verin (bkz. docs/GELISTIRME-ORTAMI.md).");
+}
+
 builder.Services.AddDbContext<BbysDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("BbysDb")));
+    options.UseSqlServer(baglantiCumlesi));
 
 // ASP.NET Core Identity: kullanıcı/rol yönetimi, şifre hash'leme, oturum.
 builder.Services.AddIdentity<Kullanici, IdentityRole>(options =>

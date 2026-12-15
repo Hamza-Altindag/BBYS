@@ -82,9 +82,9 @@ kullanıcıları otomatik oluşturulur (giriş bilgileri için
 sadece Development'ta seed edilir** — üretim veritabanına eklenmez.
 
 Uygulama çalışırken Windows tarayıcısından `http://localhost:5109` ile erişilir
-(WSL2 localhost forwarding). Bağlantı cümlesi `appsettings.Development.json` içindedir;
-üretimde `appsettings.Production.json` veya `ConnectionStrings__BbysDb` ortam değişkeni
-ile verilir.
+(WSL2 localhost forwarding). Bağlantı cümlesi repoda tutulmaz: geliştirmede
+`dotnet user-secrets` ile, üretimde `ConnectionStrings__BbysDb` ortam değişkeni ile verilir
+(bkz. [docs/GELISTIRME-ORTAMI.md](docs/GELISTIRME-ORTAMI.md)).
 
 ---
 

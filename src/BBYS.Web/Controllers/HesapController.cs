@@ -44,34 +44,42 @@ public class HesapController : Controller
             return View(model);
         }
 
+        // Önce parola doğrulanır, "hesap pasif" bilgisi ancak doğru parolayla verilir:
+        // aksi halde parola bilinmeden bir e-postanın kayıtlı/pasif olduğu öğrenilebilirdi.
         var kullanici = await _userManager.FindByEmailAsync(model.Email);
-        if (kullanici is not null && !kullanici.AktifMi)
+        if (kullanici is null)
+        {
+            ModelState.AddModelError(string.Empty, "E-posta veya şifre hatalı.");
+            return View(model);
+        }
+
+        var sonuc = await _signInManager.CheckPasswordSignInAsync(kullanici, model.Sifre, lockoutOnFailure: true);
+
+        if (sonuc.IsLockedOut)
+        {
+            ModelState.AddModelError(string.Empty, "Çok fazla hatalı giriş denemesi yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.");
+            return View(model);
+        }
+
+        if (!sonuc.Succeeded)
+        {
+            ModelState.AddModelError(string.Empty, "E-posta veya şifre hatalı.");
+            return View(model);
+        }
+
+        if (!kullanici.AktifMi)
         {
             ModelState.AddModelError(string.Empty, "Hesabınız pasif duruma alınmış. Lütfen Bilgi İşlem birimiyle iletişime geçin.");
             return View(model);
         }
 
-        var sonuc = await _signInManager.PasswordSignInAsync(model.Email, model.Sifre, model.BeniHatirla, lockoutOnFailure: true);
+        await _signInManager.SignInAsync(kullanici, model.BeniHatirla);
 
-        if (sonuc.Succeeded)
+        if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
         {
-            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
-            {
-                return Redirect(returnUrl);
-            }
-            return RedirectToAction("Index", "Home");
+            return Redirect(returnUrl);
         }
-
-        if (sonuc.IsLockedOut)
-        {
-            ModelState.AddModelError(string.Empty, "Çok fazla hatalı giriş denemesi yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.");
-        }
-        else
-        {
-            ModelState.AddModelError(string.Empty, "E-posta veya şifre hatalı.");
-        }
-
-        return View(model);
+        return RedirectToAction("Index", "Home");
     }
 
     [HttpPost]

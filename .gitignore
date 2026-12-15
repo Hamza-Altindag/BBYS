@@ -11,7 +11,24 @@ obj/
 x64/
 x86/
 
+## IDE
+.idea/
+.vscode/
+*.DotSettings.user
+
+## Test sonuçları
+TestResults/
+coverage*.xml
+*.trx
+
+## Gizli bilgiler (bağlantı cümlesi user-secrets'ta tutulur)
+.env
+*.env
+secrets.json
+appsettings.*.local.json
+
 ## Misc
 *.log
 .DS_Store
+Thumbs.db
 nul
